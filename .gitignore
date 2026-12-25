@@ -1,0 +1,38 @@
+node_modules
+dist
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cache
+.cache/
+.vite/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deployment
+.vercel/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Supabase
+supabase/.temp/

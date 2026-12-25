@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #101935;
+  --color-deep: #0A1027;
+  --color-panel: #182449;
+  --color-amethyst: #6D4AA8;
+  --color-rose: #E3B5C9;
+  --color-silver: #C9CED6;
+  --color-pearl: #FAF8F5;
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+:root { --menu-button: inline-flex; }
+@media (width >= 64rem) { :root { --menu-button: none; } }
+/* 16px inputs stop iPhones zooming in when a field is tapped */
+@media (width < 40rem) { input, select, textarea { font-size: 16px !important; } }
+body { @apply bg-night text-pearl font-sans antialiased; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+h3 { font-size: 1.25rem; }
+:focus-visible { outline: 2px solid var(--color-rose); outline-offset: 3px; }
+
+@utility btn-line { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-silver/40 px-5 py-2.5 text-sm font-semibold transition hover:border-rose hover:text-rose disabled:opacity-40; }
+@utility btn-danger { @apply btn-line border-red-300/50 text-red-200; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-amethyst px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50; }
+  .field { @apply mt-1.5 w-full rounded-lg border border-silver/25 bg-deep px-3 py-2.5 text-sm font-normal text-pearl placeholder:text-silver/50 focus:border-rose; }
+  .label { @apply block text-sm font-semibold text-silver; }
+  .panel { @apply rounded-2xl border border-silver/15 bg-panel p-5 md:p-7; }
+  /* Cut corners, like a polished crystal facet */
+  .facet { clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+  .skeleton { @apply animate-pulse rounded-xl bg-silver/10; }
+}
+
+@keyframes festival-fly { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
+@keyframes festival-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+@keyframes festival-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.festival-fly { animation: festival-fly 14s linear infinite; }
+.festival-bob { animation: festival-bob 1.2s ease-in-out infinite; }
+.festival-marquee { animation: festival-marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
